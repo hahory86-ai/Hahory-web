@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hahory | الموقع الرسمي</title>
+    <style>
+        :root {
+            --bg-main: #121212;
+            --bg-header: #1f1f1f;
+            --bg-card: #1c1c1c;
+            --bg-panel: #181818;
+            --bg-input: #101010;
+            --text-main: #ffffff;
+            --border-color: #333333;
+            --accent-green: #2ed573;
+            --accent-red: #ff4757;
+            --accent-amber: #ffa502;
+        }
+        body.light-mode {
+            --bg-main: #f4f5f7;
+            --bg-header: #ffffff;
+            --bg-card: #ffffff;
+            --bg-panel: #ffffff;
+            --bg-input: #f9fafb;
+            --text-main: #111827;
+            --border-color: #d1d5db;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+        header {
+            background-color: var(--bg-header);
+            padding: 0.9rem 1.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+        .channel-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-red);
+            background-color: #2a2a2a;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-red);
+        }
+        nav, .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.45rem;
+            align-items: center;
+        }
+        .btn {
+            background: transparent;
+            border: 1px solid var(--accent-green);
+            color: var(--accent-green);
+            padding: 0.5rem 0.95rem;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        body.light-mode .btn:not(.btn-red):not(.btn-green):not(.btn-amber) {
+            color: #0f766e;
+            border-color: #0f766e;
+        }
+        .btn.active, .btn-green {
+            background-color: var(--accent-green);
+            color: #000000;
+            border-color: var(--accent-green);
+            font-weight: bold;
+        }
+        .btn-red {
+            background-color: var(--accent-red);
+            color: #ffffff;
+            border-color: var(--accent-red);
+            font-weight: bold;
+        }
+        .btn-amber {
+            background-color: var(--accent-amber);
+            color: #000000;
+            border-color: var(--accent-amber);
+            font-weight: bold;
+        }
+        .dev-badge {
+            display: none;
+            background-color: var(--accent-amber);
+            color: #000000;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin: 1rem auto 0;
+            width: fit-content;
+        }
+        .dev-badge.active { display: block; }
+        .content-section {
+            display: none;
+            padding: 1.5rem 1rem 3rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .content-section.active { display: block; }
+        .action-buttons {
+            margin: 1rem 0 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.6rem;
+        }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+            text-align: right;
+        }
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+        .card-type {
+            font-size: 0.8rem;
+            color: var(--accent-amber);
+            font-weight: bold;
+        }
+        .card h3 { margin: 0; font-size: 1.1rem; }
+        .delete-btn {
+            background-color: #3b1d22;
+            color: #ff6b81;
+            border: none;
+            border-radius: 6px;
+            padding: 0.5rem 0.9rem;
+            cursor: pointer;
+            display: none;
+        }
+        body.dev-mode .delete-btn { display: inline-flex; }
+        #dev-panel {
+            display: none;
+            max-width: 760px;
+            margin: 1.5rem auto;
+            background-color: var(--bg-panel);
+            border: 1px solid var(--accent-amber);
+            border-radius: 10px;
+            padding: 1.25rem;
+            text-align: right;
+        }
+        body.dev-mode #dev-panel { display: block; }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+            margin-top: 0.75rem;
+        }
+        input, select {
+            width: 100%;
+            padding: 0.65rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-input);
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+        .avatar-upload-box {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: center;
+        }
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            z-index: 50;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal {
+            width: 100%;
+            max-width: 380px;
+            background-color: var(--bg-header);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1.25rem;
+            text-align: right;
+        }
+        .modal-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.9rem;
+        }
+        #toast-msg {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2ed573;
+            color: #000000;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            z-index: 99;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="brand">
+        <img id="channel-avatar" class="channel-avatar" alt="صورة قناة Hahory">
+        <div class="logo">Hahory</div>
+    </div>
+    <nav>
+        <button type="button" class="btn nav-btn active" onclick="switchTab('minecraft', this)">ماين كرافت</button>
+        <button type="button" class="btn nav-btn" onclick="switchTab('brawl', this)">براول ستارز</button>
+        <button type="button" class="btn nav-btn" onclick="switchTab('hollow', this)">هولو نايت</button>
+    </nav>
+    <div class="header-actions">
+        <button type="button" class="btn" id="theme-toggle-btn" onclick="toggleTheme()">الوضع النهاري</button>
+        <button type="button" class="btn" id="dev-toggle-btn" onclick="handleDevButton()">وضع المطور</button>
+        <a class="btn btn-red" href="https://www.youtube.com/@Hahory1?sub_confirmation=1" target="_blank" rel="noopener noreferrer" onclick="showToast('تم الاشتراك!')">اشتراك</a>
+    </div>
+</header>
+
+<div id="dev-badge" class="dev-badge">وضع المطور مفعّل</div>
+
+<section id="dev-panel">
+    <h2 style="margin: 0; color: #ffa502;">لوحة إضافة محتوى</h2>
+    <div class="form-grid">
+        <select id="item-tab" onchange="syncTypeOptions()">
+            <option value="minecraft">ماين كرافت</option>
+            <option value="brawl">براول ستارز</option>
+            <option value="hollow">هولو نايت</option>
+        </select>
+        <select id="item-type"></select>
+        <input type="text" id="item-title" placeholder="العنوان أو اسم القناة">
+        <input type="url" id="item-url" placeholder="https://...">
+    </div>
+    <button type="button" class="btn btn-amber" style="margin-top: 0.9rem;" onclick="addItem()">إضافة للقسم</button>
+
+    <div class="avatar-upload-box">
+        <label for="avatar-file" style="font-size: 0.95rem; color: #ffa502; font-weight: bold;">تغيير صورة قناة Hahory:</label>
+        <input type="file" id="avatar-file" accept="image/*" onchange="updateAvatar(event)" style="max-width: 320px;">
+        <button type="button" class="btn" onclick="resetAvatar()">إرجاع ./channels4_profile.jpg</button>
+    </div>
+</section>
+
+<div id="minecraft" class="content-section active">
+    <h1>ماين كرافت - Minecraft</h1>
+    <div class="action-buttons">
+        <button type="button" class="btn btn-green" onclick="filterCards('minecraft', 'all')">الكل</button>
+        <button type="button" class="btn btn-green" onclick="filterCards('minecraft', 'فيديو')">🎬 الفيديوهات</button>
+        <button type="button" class="btn btn-green" onclick="filterCards('minecraft', 'مود')">📦 تحميل المودات</button>
+        <button type="button" class="btn btn-green" onclick="filterCards('minecraft', 'عالم')">🌍 تحميل العوالم</button>
+    </div>
+    <div id="minecraft-cards" class="cards-grid"></div>
+</div>
+
+<div id="brawl" class="content-section">
+    <h1>براول ستارز - Brawl Stars</h1>
+    <div class="action-buttons">
+        <button type="button" class="btn btn-green" onclick="filterCards('brawl', 'all')">الكل</button>
+        <button type="button" class="btn btn-green" onclick="filterCards('brawl', 'فيديو')">🎬 الفيديوهات</button>
+        <button type="button" class="btn btn-green" onclick="filterCards('brawl', 'قناة الشباب')">👥 قنوات الشباب</button>
+    </div>
+    <div id="brawl-cards" class="cards-grid"></div>
+</div>
+
+<div id="hollow" class="content-section">
+    <h1>هولو نايت - Hollow Knight</h1>
+    <div class="action-buttons">
+        <button type="button" class="btn btn-green" onclick="filterCards('hollow', 'all')">الكل</button>
+        <button type="button" class="btn btn-green" onclick="filterCards('hollow', 'فيديو')">🎬 الفيديوهات</button>
+    </div>
+    <div id="hollow-cards" class="cards-grid"></div>
+</div>
+
+<div id="pass-modal" class="modal-backdrop" onclick="closeModalOnBackdrop(event)">
+    <div class="modal">
+        <h3 style="margin-top: 0;">دخول وضع المطور</h3>
+        <input type="password" id="dev-pass-input" placeholder="اكتب الباسوورد">
+        <div class="modal-actions">
+            <button type="button" class="btn btn-green" style="flex:1;" onclick="verifyPassword()">دخول</button>
+            <button type="button" class="btn" style="flex:1;" onclick="closeModal()">إلغاء</button>
+        </div>
+    </div>
+</div>
+
+<div id="toast-msg"></div>
+
+<script>
+    const DEV_PASS = 'Hahory99';
+    const STORAGE_KEY = 'hahory_items_v3';
+    const AVATAR_KEY = 'hahory_avatar_v3';
+    const THEME_KEY = 'hahory_theme_v3';
+    const LOCAL_AVATAR = './channels4_profile.jpg';
+    const SVG_AVATAR = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">' +
+        '<rect width="120" height="120" rx="60" fill="#ff4757"/>' +
+        '<text x="60" y="76" text-anchor="middle" font-family="Arial,sans-serif" font-size="54" font-weight="bold" fill="#ffffff">H</text>' +
+        '</svg>'
+    );
+
+    const TAB_TYPES = {
+        minecraft: ['فيديو', 'مود', 'عالم'],
+        brawl: ['فيديو', 'قناة الشباب'],
+        hollow: ['فيديو']
+    };
+
+    const defaultItems = [
+        { id: 1, tab: 'minecraft', type: 'فيديو', title: 'جولة في سيرفر اللوبي الجديد', url: 'https://www.youtube.com/@Hahory1' },
+        { id: 2, tab: 'minecraft', type: 'مود', title: 'حزمة مودات تحسين الأداء', url: 'https://modrinth.com' },
+        { id: 3, tab: 'minecraft', type: 'عالم', title: 'تحميل عالم اللوبي والـ NPCs', url: 'https://planetminecraft.com' },
+        { id: 4, tab: 'brawl', type: 'فيديو', title: 'أفضل لقطات سبايك', url: 'https://www.youtube.com/@Hahory1' },
+        { id: 5, tab: 'brawl', type: 'قناة الشباب', title: 'قناة الشباب - لقطات وتحديات', url: 'https://www.youtube.com/@Hahory1' },
+        { id: 6, tab: 'hollow', type: 'فيديو', title: 'ملخص قصة هولو نايت', url: 'https://www.youtube.com/@Hahory1' }
+    ];
+
+    let isDevMode = false;
+    const activeFilters = { minecraft: 'all', brawl: 'all', hollow: 'all' };
+
+    function showToast(message) {
+        const toast = document.getElementById('toast-msg');
+        toast.textContent = message;
+        toast.style.display = 'block';
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => { toast.style.display = 'none'; }, 2500);
+    }
+
+    function loadTheme() {
+        const isLight = localStorage.getItem(THEME_KEY) === 'light';
+        document.body.classList.toggle('light-mode', isLight);
+        document.getElementById('theme-toggle-btn').textContent = isLight ? 'الوضع الليلي' : 'الوضع النهاري';
+    }
+
+    function toggleTheme() {
+        const isLight = document.body.classList.toggle('light-mode');
+        localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark');
+        document.getElementById('theme-toggle-btn').textContent = isLight ? 'الوضع الليلي' : 'الوضع النهاري';
+    }
+
+    function loadAvatar() {
+        const img = document.getElementById('channel-avatar');
+        const saved = localStorage.getItem(AVATAR_KEY);
+        img.onerror = () => {
+            img.onerror = null;
+            img.src = SVG_AVATAR;
+        };
+        img.src = saved || LOCAL_AVATAR;
+    }
+
+    function resetAvatar() {
+        localStorage.removeItem(AVATAR_KEY);
+        loadAvatar();
+        showToast('تم إرجاع الصورة الافتراضية');
+    }
+
+    function updateAvatar(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+            try {
+                localStorage.setItem(AVATAR_KEY, reader.result);
+                loadAvatar();
+                showToast('تم تحديث صورة القناة');
+            } catch {
+                alert('حجم الصورة كبير للتخزين المحلي.');
+            }
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function loadItems() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+            return Array.isArray(saved) && saved.length ? saved : defaultItems;
+        } catch {
+            return defaultItems;
+        }
+    }
+
+    function saveItems(items) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    }
+
+    function syncTypeOptions() {
+        const tab = document.getElementById('item-tab').value;
+        document.getElementById('item-type').innerHTML = (TAB_TYPES[tab] || ['فيديو'])
+            .map(t => `<option value="${t}">${t}</option>`).join('');
+    }
+
+    function switchTab(tabId, btn) {
+        document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        if (btn) btn.classList.add('active');
+    }
+
+    function handleDevButton() {
+        if (isDevMode) {
+            isDevMode = false;
+            document.body.classList.remove('dev-mode');
+            document.getElementById('dev-badge').classList.remove('active');
+            document.getElementById('dev-toggle-btn').textContent = 'وضع المطور';
+            return;
+        }
+        document.getElementById('pass-modal').classList.add('open');
+        const input = document.getElementById('dev-pass-input');
+        input.value = '';
+        input.focus();
+    }
+
+    function closeModal() { document.getElementById('pass-modal').classList.remove('open'); }
+    function closeModalOnBackdrop(e) { if (e.target.id === 'pass-modal') closeModal(); }
+
+    function verifyPassword() {
+        if (document.getElementById('dev-pass-input').value === DEV_PASS) {
+            isDevMode = true;
+            document.body.classList.add('dev-mode');
+            document.getElementById('dev-badge').classList.add('active');
+            document.getElementById('dev-toggle-btn').textContent = 'خروج من المطور';
+            closeModal();
+        } else {
+            alert('الباسوورد غير صحيح');
+        }
+    }
+
+    function addItem() {
+        const tab = document.getElementById('item-tab').value;
+        const type = document.getElementById('item-type').value;
+        const title = document.getElementById('item-title').value.trim();
+        const url = document.getElementById('item-url').value.trim();
+        if (!title || !/^https?:\/\//i.test(url)) {
+            alert('اكتب عنواناً ورابطاً صحيحاً يبدأ بـ http:// أو https://');
+            return;
+        }
+        const items = loadItems();
+        items.unshift({ id: Date.now(), tab, type, title, url });
+        saveItems(items);
+        document.getElementById('item-title').value = '';
+        document.getElementById('item-url').value = '';
+        renderAll();
+        showToast('تمت الإضافة');
+    }
+
+    function deleteItem(id) {
+        if (!isDevMode) return;
+        saveItems(loadItems().filter(i => i.id !== id));
+        renderAll();
+    }
+
+    function filterCards(tab, type) {
+        activeFilters[tab] = type;
+        renderTab(tab);
+    }
+
+    function escapeHtml(text) {
+        return text.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function escapeAttr(url) {
+        return /^https?:\/\//i.test(url) ? escapeHtml(url) : '#';
+    }
+
+    function renderTab(tab) {
+        const container = document.getElementById(`${tab}-cards`);
+        const filter = activeFilters[tab];
+        const allowed = TAB_TYPES[tab] || [];
+        const items = loadItems().filter(i => i.tab === tab && allowed.includes(i.type) && (filter === 'all' || i.type === filter));
+        if (!items.length) {
+            container.innerHTML = '<div class="card"><h3>لا يوجد محتوى في هذا الفلتر حالياً</h3></div>';
+            return;
+        }
+        container.innerHTML = items.map(item => `
+            <div class="card">
+                <div>
+                    <div class="card-type">${escapeHtml(item.type)}</div>
+                    <h3>${escapeHtml(item.title)}</h3>
+                </div>
+                <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+                    <a class="btn btn-green" href="${escapeAttr(item.url)}" target="_blank" rel="noopener noreferrer">فتح الرابط</a>
+                    <button type="button" class="delete-btn" onclick="deleteItem(${item.id})">حذف</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function renderAll() { ['minecraft', 'brawl', 'hollow'].forEach(renderTab); }
+
+    document.getElementById('dev-pass-input').addEventListener('keydown', e => {
+        if (e.key === 'Enter') verifyPassword();
+    });
+
+    loadTheme();
+    loadAvatar();
+    syncTypeOptions();
+    renderAll();
+</script>
+</body>
+</html>
