@@ -46,6 +46,17 @@
             top: 0;
             z-index: 20;
         }
+        .banner-container {
+            width: 100%;
+            height: 200px;
+            background-image: url('https://yt3.googleusercontent.com/jgd1rTfsGfuk_Jx2x8EZZKY5kPXc_mFgCjm7NKNyn2AEJ8FmAvDdmNCTII6PXgpzrzqlx_F3NQ=w2560-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj');
+            background-size: cover;
+            background-position: center;
+            border-bottom: 2px solid var(--border-color);
+        }
+        @media (max-width: 768px) {
+            .banner-container { height: 120px; }
+        }
         .brand {
             display: flex;
             align-items: center;
@@ -223,6 +234,8 @@
     </div>
 </header>
 
+<div class="banner-container"></div>
+
 <div class="search-container">
     <input type="text" id="search-input" placeholder="ابحث عن فيديو، مود، أو عالم..." oninput="handleSearch()">
 </div>
@@ -261,7 +274,7 @@
 
 <script>
     const THEME_KEY = 'hahory_theme_v3';
-    const LOCAL_AVATAR = 'https://yt3.googleusercontent.com/yt3/AIdro_n8-Q2O7X-Z1pG4L_P5Z5X5X5X5X5X5X5X5X5X5=s176-c-k-c0x00ffffff-no-rj';
+    const LOCAL_AVATAR = 'https://yt3.googleusercontent.com/mYvZINylag_wfkBB0LjJNli-k-P5c02UIC8J5kVnV4z4s3aOcpt8fJK1hu8tHMztFk9RNaLIcQ=s900-c-k-c0x00ffffff-no-rj';
     const SVG_AVATAR = 'data:image/svg+xml;utf8,' + encodeURIComponent(
         '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">' +
         '<rect width="120" height="120" rx="60" fill="#ff4757"/>' +
@@ -367,7 +380,11 @@
                 fallback: `https://i.ytimg.com/vi/${ytId}/mqdefault.jpg`
             };
         }
-        return null;
+        // صوره افتراضيه للمودات والعوالم
+        return { 
+            src: 'https://images.unsplash.com/photo-1627398242454-45a1465c2479?auto=format&fit=crop&q=80&w=1074&ixlib=rb-4.0.3', 
+            fallback: 'https://via.placeholder.com/300x168/1e1e1e/ffffff?text=Hahory+Mod' 
+        };
     }
 
     function handleThumbLoad(img) {
