@@ -1,0 +1,25 @@
+name: Sync YouTube Videos
+on:
+  schedule:
+    - cron: '0 * * * *' # يعمل كل ساعة
+  workflow_dispatch: # يسمح بالتشغيل اليدوي
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.x'
+      - name: Install dependencies
+        run: pip install feedparser
+      - name: Run Update
+        run: python update_videos.py
+      - name: Push changes
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add data.json
+          git commit -m "تحديث تلقائي للفيديوهات من يوتيوب" || exit 0
+          git push

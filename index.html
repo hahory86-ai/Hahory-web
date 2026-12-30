@@ -184,6 +184,25 @@
             z-index: 99;
             display: none;
         }
+        .search-container {
+            max-width: 1100px;
+            margin: 1.5rem auto 0;
+            padding: 0 1rem;
+        }
+        #search-input {
+            width: 100%;
+            padding: 0.8rem 1.2rem;
+            border-radius: 10px;
+            border: 2px solid var(--border-color);
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        #search-input:focus {
+            border-color: var(--accent-green);
+        }
     </style>
 </head>
 <body>
@@ -203,6 +222,10 @@
         <a class="btn btn-red" href="https://www.youtube.com/@Hahory1?sub_confirmation=1" target="_blank" rel="noopener noreferrer" onclick="showToast('تم الاشتراك!')">اشتراك</a>
     </div>
 </header>
+
+<div class="search-container">
+    <input type="text" id="search-input" placeholder="ابحث عن فيديو، مود، أو عالم..." oninput="handleSearch()">
+</div>
 
 <div id="minecraft" class="content-section active">
     <h1>ماين كرافت - Minecraft</h1>
@@ -238,7 +261,7 @@
 
 <script>
     const THEME_KEY = 'hahory_theme_v3';
-    const LOCAL_AVATAR = './channels4_profile.jpg';
+    const LOCAL_AVATAR = 'https://yt3.googleusercontent.com/yt3/AIdro_n8-Q2O7X-Z1pG4L_P5Z5X5X5X5X5X5X5X5X5X5=s176-c-k-c0x00ffffff-no-rj';
     const SVG_AVATAR = 'data:image/svg+xml;utf8,' + encodeURIComponent(
         '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">' +
         '<rect width="120" height="120" rx="60" fill="#ff4757"/>' +
@@ -255,7 +278,13 @@
     const fallbackItems = [];
 
     let allItems = [];
+    let searchQuery = '';
     const activeFilters = { minecraft: 'all', brawl: 'all', hollow: 'all' };
+
+    function handleSearch() {
+        searchQuery = document.getElementById('search-input').value.toLowerCase().trim();
+        renderAll();
+    }
 
     function showToast(message) {
         const toast = document.getElementById('toast-msg');
@@ -370,7 +399,22 @@
         const container = document.getElementById(`${tab}-cards`);
         const filter = activeFilters[tab];
         const allowed = TAB_TYPES[tab] || [];
-        const items = allItems.filter(i => i.tab === tab && allowed.includes(i.type) && (filter === 'all' || i.type === filter));
+        
+        let items = allItems.filter(i => i.tab === tab && allowed.includes(i.type));
+        
+        // تطبيق الفلتر (النوع)
+        if (filter !== 'all') {
+            items = items.filter(i => i.type === filter);
+        }
+        
+        // تطبيق البحث
+        if (searchQuery) {
+            items = items.filter(i => 
+                (i.title || '').toLowerCase().includes(searchQuery) || 
+                (i.type || '').toLowerCase().includes(searchQuery)
+            );
+        }
+
         if (!items.length) {
             container.innerHTML = '<div class="card empty-state"><h3>لا يوجد محتوى في هذا الفلتر حالياً</h3></div>';
             return;
